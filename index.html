@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anuj DM - Filmmaker, Editor, Creative Developer. Netflix-themed portfolio.">
+    <meta property="og:title" content="Anuj DM | Filmmaker Portfolio">
+    <meta property="og:description" content="Filmmaker, Editor, Creative Developer from Bangalore.">
+    <meta property="og:type" content="website">
+    <title>Anuj DM | Filmmaker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== QUICK STATS ==================== */
+        .home-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 50px 4%;
+            background: var(--netflix-dark);
+            flex-wrap: wrap;
+        }
+        .home-stat { text-align: center; }
+        .home-stat-num {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--netflix-red);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .home-stat-label {
+            font-size: 0.85rem;
+            color: var(--netflix-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        /* ==================== INTRO ==================== */
+        .intro-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .intro-section .section-title { text-align: center; }
+        .intro-text {
+            font-size: 1.15rem;
+            color: var(--netflix-gray);
+            line-height: 1.8;
+        }
+
+        /* ==================== EXPLORE CARDS ==================== */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .explore-card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-decoration: none;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .explore-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .explore-card:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(229,9,20,0.15);
+        }
+        .explore-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .explore-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--netflix-light);
+            margin-bottom: 10px;
+        }
+        .explore-desc {
+            font-size: 0.9rem;
+            color: var(--netflix-gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .explore-link {
+            font-size: 0.8rem;
+            color: var(--netflix-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* ==================== CTA BANNER ==================== */
+        .home-cta {
+            text-align: center;
+            padding: 80px 4%;
+            background: linear-gradient(rgba(229,9,20,0.1), rgba(20,20,20,0.95)),
+                        var(--netflix-dark);
+        }
+        .home-cta h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            color: var(--netflix-light);
+            margin-bottom: 15px;
+        }
+        .home-cta p {
+            color: var(--netflix-gray);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        .home-cta a {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--netflix-red);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .home-cta a:hover { background: #f40612; transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .home-stats { gap: 30px; }
+            .home-stat-num { font-size: 2rem; }
+            .home-cta h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+
+<!-- CINEMATIC LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">ANUJ DM</div>
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">ANUJ DM</div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="awards.html">Awards</a>
+        <a href="studio.html">Studio</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="vignette"></div>
+    <div class="parallax-layer layer-1"></div>
+    <div class="parallax-layer layer-2"></div>
+    <div class="parallax-layer layer-3"></div>
+    <div class="hero-content">
+        <h1 class="hero-title glitch" data-text="ANUJ DM">ANUJ DM</h1>
+        <p class="hero-subtitle" id="heroTyping">Filmmaker &bull; Editor &bull; Creative Developer</p>
+        <div class="hero-buttons">
+            <a href="contact.html" class="btn-primary">Get In Touch</a>
+            <a href="works.html" class="btn-secondary">View Works</a>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK STATS -->
+<div class="home-stats">
+    <div class="home-stat">
+        <div class="home-stat-num count-up" data-target="5+">0</div>
+        <div class="home-stat-label">Projects</div>
+    </div>
+    <div class="home-stat">
+        <div class="home-stat-num count-up" data-target="6">0</div>
+        <div class="home-stat-label">Certificates</div>
+    </div>
+    <div class="home-stat">
+        <div class="home-stat-num count-up" data-target="3+">0</div>
+        <div class="home-stat-label">Skills</div>
+    </div>
+    <div class="home-stat">
+        <div class="home-stat-num" id="visitorCount">-</div>
+        <div class="home-stat-label">Visitors</div>
+    </div>
+</div>
+
+<!-- INTRO -->
+<section class="section">
+    <div class="intro-section">
+        <h2 class="section-title">WHO I AM</h2>
+        <p class="intro-text">A BCA student at Kristu Jayanti University with a passion for filmmaking, video editing, and creative development. I blend technology with visual storytelling to craft cinematic experiences.</p>
+    </div>
+</section>
+
+<!-- EXPLORE CARDS -->
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">EXPLORE</h2>
+        <div class="explore-grid">
+            <a href="about.html" class="explore-card reveal-card tilt-card">
+                <span class="explore-icon">&#128100;</span>
+                <div class="explore-title">ABOUT ME</div>
+                <div class="explore-desc">My journey, interests, and what drives me as a creative professional.</div>
+                <span class="explore-link">Learn More &rarr;</span>
+            </a>
+            <a href="skills.html" class="explore-card reveal-card tilt-card">
+                <span class="explore-icon">&#9889;</span>
+                <div class="explore-title">SKILLS</div>
+                <div class="explore-desc">Technical, editing, and videography skills that power my work.</div>
+                <span class="explore-link">View Skills &rarr;</span>
+            </a>
+            <a href="works.html" class="explore-card reveal-card tilt-card">
+                <span class="explore-icon">&#127916;</span>
+                <div class="explore-title">WORKS</div>
+                <div class="explore-desc">Featured cinematic projects from events, travel, and culture.</div>
+                <span class="explore-link">See Projects &rarr;</span>
+            </a>
+            <a href="awards.html" class="explore-card reveal-card tilt-card">
+                <span class="explore-icon">&#127942;</span>
+                <div class="explore-title">AWARDS</div>
+                <div class="explore-desc">Certificates and recognitions earned across multiple platforms.</div>
+                <span class="explore-link">View Awards &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="home-cta">
+    <h2>LET'S CREATE TOGETHER</h2>
+    <p>Have a project in mind? I'm open for collaborations and freelance work.</p>
+    <a href="contact.html">Get In Touch</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 Anuj DM. All Rights Reserved.</p>
+    <p class="footer-sub">Crafted with Passion & Code</p>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#9650;</button>
+<div class="toast-container"></div>
+<script src="script.js"></script>
+<script>
+    // Fetch visitor count
+    fetch('/api/stats').then(r => r.json()).then(data => {
+        if (data.success) document.getElementById('visitorCount').textContent = data.visitors;
+    }).catch(() => {});
+
+    // Scroll reveal for explore cards
+    const cards = document.querySelectorAll('.reveal-card');
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 120);
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    cards.forEach(el => cardObserver.observe(el));
+
+    // Init particles
+    initParticles('particleCanvas');
+
+    // Typing animation
+    typeWriter('heroTyping', [
+        'Filmmaker \u2022 Editor \u2022 Creative Developer',
+        'Visual Storyteller \u2022 Cinematic Creator',
+        'BCA Student \u2022 Tech Enthusiast'
+    ]);
+</script>
+</body>
+</html>

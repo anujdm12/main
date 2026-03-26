@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anuj DM - Filmmaker, Editor, Creative Developer. Netflix-themed portfolio.">
+    <meta property="og:title" content="Anuj DM | Filmmaker Portfolio">
+    <meta property="og:description" content="Filmmaker, Editor, Creative Developer from Bangalore.">
+    <meta property="og:type" content="website">
+    <title>Skills | Anuj DM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .skills-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(229,9,20,0.15), rgba(20,20,20,0.95)), var(--netflix-black);
+            position: relative;
+        }
+        .skills-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 120%, rgba(229,9,20,0.2) 0%, transparent 60%);
+        }
+        .skills-hero-content { z-index: 10; animation: fadeInUp 1s ease; }
+        .skills-hero-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+        .skills-hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 6px;
+            color: var(--netflix-light);
+            margin-bottom: 10px;
+        }
+        .skills-hero p { font-size: 1.2rem; color: var(--netflix-gray); }
+
+        /* Stats */
+        .skills-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 50px 4%;
+            background: var(--netflix-dark);
+            flex-wrap: wrap;
+        }
+        .skills-stat { text-align: center; }
+        .skills-stat-num {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--netflix-red);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .skills-stat-label {
+            font-size: 0.85rem;
+            color: var(--netflix-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        /* Enhanced Skill Cards */
+        .skill-card-enhanced {
+            background: #1a1a1a;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .skill-card-enhanced.visible { opacity: 1; transform: translateY(0); }
+        .skill-card-enhanced:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(229,9,20,0.15);
+        }
+        .skill-card-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+        .skill-card-enhanced h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--netflix-light);
+            margin-bottom: 15px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .skill-tag {
+            padding: 6px 14px;
+            background: rgba(229,9,20,0.1);
+            color: var(--netflix-gray);
+            border: 1px solid #333;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        .skill-card-enhanced:hover .skill-tag {
+            border-color: rgba(229,9,20,0.4);
+            color: var(--netflix-light);
+        }
+
+        /* Skill Bars */
+        .bars-section { max-width: 700px; margin: 0 auto; }
+        .skill-bar-item {
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .skill-bar-item.visible { opacity: 1; transform: translateX(0); }
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .skill-bar-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--netflix-light);
+        }
+        .skill-bar-pct {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1rem;
+            color: var(--netflix-red);
+            letter-spacing: 1px;
+        }
+        .skill-bar-track {
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--netflix-red), #f40612);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.2s ease;
+        }
+        .skill-bar-item.visible .skill-bar-fill { width: var(--fill); }
+
+        /* Tool Stack */
+        .tools-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .tool-item {
+            background: #1a1a1a;
+            padding: 25px 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            min-width: 130px;
+        }
+        .tool-item:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-5px);
+        }
+        .tool-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .tool-name {
+            font-size: 0.85rem;
+            color: var(--netflix-light);
+            font-weight: 600;
+        }
+
+        /* CTA */
+        .skills-cta {
+            text-align: center;
+            padding: 60px 4%;
+            background: var(--netflix-dark);
+        }
+        .skills-cta p { color: var(--netflix-gray); font-size: 1.1rem; margin-bottom: 25px; }
+        .skills-cta a {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--netflix-red);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .skills-cta a:hover { background: #f40612; transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .skills-hero h1 { font-size: 2.5rem; }
+            .skills-stats { gap: 30px; }
+            .skills-stat-num { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+
+<!-- CINEMATIC LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">ANUJ DM</div>
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">ANUJ DM</div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="awards.html">Awards</a>
+        <a href="studio.html">Studio</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- SKILLS HERO -->
+<section class="skills-hero">
+    <div class="skills-hero-content">
+        <span class="skills-hero-icon">&#9889;</span>
+        <h1>SKILLS & EXPERTISE</h1>
+        <p>What I Bring to the Table</p>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="skills-stats">
+    <div class="skills-stat">
+        <div class="skills-stat-num">3</div>
+        <div class="skills-stat-label">Domains</div>
+    </div>
+    <div class="skills-stat">
+        <div class="skills-stat-num">10+</div>
+        <div class="skills-stat-label">Tools</div>
+    </div>
+    <div class="skills-stat">
+        <div class="skills-stat-num">6</div>
+        <div class="skills-stat-label">Certificates</div>
+    </div>
+</div>
+
+<!-- SKILL CARDS -->
+<section id="skills" class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">CORE SKILLS</h2>
+        <div class="skills-grid">
+            <div class="skill-card-enhanced reveal-sk">
+                <span class="skill-card-icon">&#128187;</span>
+                <h3>TECHNICAL</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Web Development</span>
+                    <span class="skill-tag">Logical Thinking</span>
+                </div>
+            </div>
+            <div class="skill-card-enhanced reveal-sk">
+                <span class="skill-card-icon">&#127916;</span>
+                <h3>EDITING</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Video Editing</span>
+                    <span class="skill-tag">Motion Effects</span>
+                    <span class="skill-tag">Sound Sync</span>
+                    <span class="skill-tag">Reels Editing</span>
+                    <span class="skill-tag">Color Grading</span>
+                </div>
+            </div>
+            <div class="skill-card-enhanced reveal-sk">
+                <span class="skill-card-icon">&#128248;</span>
+                <h3>VIDEOGRAPHY</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Camera Handling</span>
+                    <span class="skill-tag">Lighting</span>
+                    <span class="skill-tag">Shot Composition</span>
+                    <span class="skill-tag">Storyboarding</span>
+                    <span class="skill-tag">Directing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROFICIENCY BARS -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title" style="text-align:center;">PROFICIENCY</h2>
+        <div class="bars-section">
+            <div class="skill-bar-item reveal-bar">
+                <div class="skill-bar-header">
+                    <span class="skill-bar-name">Video Editing</span>
+                    <span class="skill-bar-pct">85%</span>
+                </div>
+                <div class="skill-bar-track">
+                    <div class="skill-bar-fill" style="--fill: 85%"></div>
+                </div>
+            </div>
+            <div class="skill-bar-item reveal-bar">
+                <div class="skill-bar-header">
+                    <span class="skill-bar-name">Videography</span>
+                    <span class="skill-bar-pct">80%</span>
+                </div>
+                <div class="skill-bar-track">
+                    <div class="skill-bar-fill" style="--fill: 80%"></div>
+                </div>
+            </div>
+            <div class="skill-bar-item reveal-bar">
+                <div class="skill-bar-header">
+                    <span class="skill-bar-name">HTML / CSS / JS</span>
+                    <span class="skill-bar-pct">75%</span>
+                </div>
+                <div class="skill-bar-track">
+                    <div class="skill-bar-fill" style="--fill: 75%"></div>
+                </div>
+            </div>
+            <div class="skill-bar-item reveal-bar">
+                <div class="skill-bar-header">
+                    <span class="skill-bar-name">Motion Graphics</span>
+                    <span class="skill-bar-pct">65%</span>
+                </div>
+                <div class="skill-bar-track">
+                    <div class="skill-bar-fill" style="--fill: 65%"></div>
+                </div>
+            </div>
+            <div class="skill-bar-item reveal-bar">
+                <div class="skill-bar-header">
+                    <span class="skill-bar-name">Photography</span>
+                    <span class="skill-bar-pct">70%</span>
+                </div>
+                <div class="skill-bar-track">
+                    <div class="skill-bar-fill" style="--fill: 70%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TOOL STACK -->
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title" style="text-align:center;">TOOLS I USE</h2>
+        <div class="tools-grid">
+            <div class="tool-item">
+                <span class="tool-icon">&#127909;</span>
+                <div class="tool-name">Premiere Pro</div>
+            </div>
+            <div class="tool-item">
+                <span class="tool-icon">&#127912;</span>
+                <div class="tool-name">After Effects</div>
+            </div>
+            <div class="tool-item">
+                <span class="tool-icon">&#128187;</span>
+                <div class="tool-name">VS Code</div>
+            </div>
+            <div class="tool-item">
+                <span class="tool-icon">&#128248;</span>
+                <div class="tool-name">Lightroom</div>
+            </div>
+            <div class="tool-item">
+                <span class="tool-icon">&#127916;</span>
+                <div class="tool-name">CapCut</div>
+            </div>
+            <div class="tool-item">
+                <span class="tool-icon">&#128190;</span>
+                <div class="tool-name">Git / GitHub</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="skills-cta">
+    <p>See these skills in action</p>
+    <a href="works.html">View My Works</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 Anuj DM. All Rights Reserved.</p>
+    <p class="footer-sub">Crafted with Passion & Code</p>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#9650;</button>
+<div class="toast-container"></div>
+<script src="script.js"></script>
+<script>
+    // Reveal skill cards
+    const skEls = document.querySelectorAll('.reveal-sk');
+    const skObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 120);
+                skObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    skEls.forEach(el => skObs.observe(el));
+
+    // Reveal skill bars
+    const barEls = document.querySelectorAll('.reveal-bar');
+    const barObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 150);
+                barObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    barEls.forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>

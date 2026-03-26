@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anuj DM - Filmmaker, Editor, Creative Developer. Netflix-themed portfolio.">
+    <meta property="og:title" content="Anuj DM | Filmmaker Portfolio">
+    <meta property="og:description" content="Filmmaker, Editor, Creative Developer from Bangalore.">
+    <meta property="og:type" content="website">
+    <title>Messages | Anuj DM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .messages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .message-count {
+            font-size: 1.1rem;
+            color: #808080;
+        }
+
+        .message-count span {
+            color: #E50914;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .btn-refresh {
+            padding: 10px 25px;
+            background: transparent;
+            color: #f3f3f3;
+            border: 2px solid #E50914;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-refresh:hover {
+            background: #E50914;
+            color: white;
+        }
+
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message-card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 30px;
+            border-left: 4px solid #E50914;
+            transition: all 0.3s;
+        }
+
+        .message-card:hover {
+            background: #222;
+            transform: translateX(5px);
+        }
+
+        .message-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .message-sender {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sender-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f3f3f3;
+        }
+
+        .sender-email {
+            font-size: 0.9rem;
+            color: #E50914;
+        }
+
+        .message-date {
+            font-size: 0.85rem;
+            color: #808080;
+            white-space: nowrap;
+        }
+
+        .message-body {
+            font-size: 1rem;
+            color: #b3b3b3;
+            line-height: 1.7;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .message-id {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 12px;
+        }
+
+        .no-messages {
+            text-align: center;
+            padding: 80px 20px;
+            color: #808080;
+        }
+
+        .no-messages h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            color: #f3f3f3;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 80px 20px;
+            color: #808080;
+            font-size: 1.1rem;
+        }
+
+        .error-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #E50914;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .message-card {
+                padding: 20px;
+            }
+
+            .message-top {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+
+<!-- CINEMATIC LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">ANUJ DM</div>
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">ANUJ DM</div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="awards.html">Awards</a>
+        <a href="studio.html">Studio</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- MESSAGES SECTION -->
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="messages-container">
+        <div class="messages-header">
+            <div>
+                <h2 class="section-title" style="margin-bottom: 10px;">Messages</h2>
+                <p class="message-count">Total: <span id="totalCount">-</span></p>
+            </div>
+            <button class="btn-refresh" onclick="loadMessages()">Refresh</button>
+        </div>
+
+        <div id="messagesList" class="messages-list">
+            <div class="loading">Loading messages...</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 Anuj DM. All Rights Reserved.</p>
+    <p class="footer-sub">Crafted with Passion & Code</p>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#9650;</button>
+<div class="toast-container"></div>
+<script src="script.js"></script>
+<script>
+    async function loadMessages() {
+        const list = document.getElementById('messagesList');
+        const count = document.getElementById('totalCount');
+
+        list.innerHTML = '<div class="loading">Loading messages...</div>';
+
+        try {
+            const response = await fetch('http://localhost:5000/api/messages');
+            const data = await response.json();
+
+            if (!data.success) {
+                list.innerHTML = '<div class="error-msg">Failed to load messages.</div>';
+                return;
+            }
+
+            count.textContent = data.total;
+
+            if (data.messages.length === 0) {
+                list.innerHTML = `
+                    <div class="no-messages">
+                        <h3>No Messages Yet</h3>
+                        <p>Messages from the contact form will appear here.</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            data.messages.forEach(msg => {
+                const date = new Date(msg.created_at).toLocaleString();
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                card.innerHTML = `
+                    <div class="message-top">
+                        <div class="message-sender">
+                            <span class="sender-name">${escapeHtml(msg.name)}</span>
+                            <span class="sender-email">${escapeHtml(msg.email)}</span>
+                        </div>
+                        <span class="message-date">${date}</span>
+                    </div>
+                    <div class="message-body">${escapeHtml(msg.message)}</div>
+                    <div class="message-id">#${msg.id}</div>`;
+                list.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error('Error:', error);
+            list.innerHTML = '<div class="error-msg">Could not connect to server. Make sure the backend is running.</div>';
+            count.textContent = '-';
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Load messages on page load
+    loadMessages();
+</script>
+</body>
+</html>

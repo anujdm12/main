@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anuj DM - Filmmaker, Editor, Creative Developer. Netflix-themed portfolio.">
+    <meta property="og:title" content="Anuj DM | Filmmaker Portfolio">
+    <meta property="og:description" content="Filmmaker, Editor, Creative Developer from Bangalore.">
+    <meta property="og:type" content="website">
+    <title>About | Anuj DM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .about-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(229,9,20,0.1), rgba(20,20,20,0.95)), var(--netflix-black);
+            position: relative;
+        }
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 120%, rgba(229,9,20,0.2) 0%, transparent 60%);
+        }
+        .about-hero-content { z-index: 10; animation: fadeInUp 1s ease; }
+        .about-hero-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+        .about-hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 6px;
+            color: var(--netflix-light);
+            margin-bottom: 10px;
+        }
+        .about-hero p { font-size: 1.2rem; color: var(--netflix-gray); }
+
+        /* Stats */
+        .about-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 50px 4%;
+            background: var(--netflix-dark);
+            flex-wrap: wrap;
+        }
+        .about-stat { text-align: center; }
+        .about-stat-num {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--netflix-red);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .about-stat-label {
+            font-size: 0.85rem;
+            color: var(--netflix-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        /* Bio */
+        .bio-section { max-width: 800px; margin: 0 auto; }
+        .bio-text {
+            font-size: 1.15rem;
+            color: var(--netflix-gray);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .bio-highlight {
+            color: var(--netflix-light);
+            font-weight: 600;
+        }
+
+        
+
+        /* Interest Cards */
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .interest-card {
+            background: #1a1a1a;
+            padding: 35px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .interest-card:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-5px);
+        }
+        .interest-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+        .interest-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: var(--netflix-light);
+            margin-bottom: 8px;
+        }
+        .interest-desc {
+            font-size: 0.85rem;
+            color: var(--netflix-gray);
+            line-height: 1.5;
+        }
+
+        /* CTA */
+        .about-cta {
+            text-align: center;
+            padding: 60px 4%;
+            background: var(--netflix-dark);
+        }
+        .about-cta p { color: var(--netflix-gray); font-size: 1.1rem; margin-bottom: 25px; }
+        .about-cta a {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--netflix-red);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .about-cta a:hover { background: #f40612; transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 2.5rem; }
+            .about-stats { gap: 30px; }
+            .about-stat-num { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+
+<!-- CINEMATIC LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">ANUJ DM</div>
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">ANUJ DM</div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="awards.html">Awards</a>
+        <a href="studio.html">Studio</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+    <div class="about-hero-content">
+        <span class="about-hero-icon">&#128100;</span>
+        <h1>ABOUT ME</h1>
+        <p>The Story Behind the Lens</p>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="about-stats">
+    <div class="about-stat">
+        <div class="about-stat-num">BCA</div>
+        <div class="about-stat-label">Degree</div>
+    </div>
+    <div class="about-stat">
+        <div class="about-stat-num">KJU</div>
+        <div class="about-stat-label">University</div>
+    </div>
+    <div class="about-stat">
+        <div class="about-stat-num">3+</div>
+        <div class="about-stat-label">Passions</div>
+    </div>
+</div>
+
+<!-- BIO -->
+<section id="about" class="section">
+    <div class="bio-section">
+        <h2 class="section-title">MY STORY</h2>
+        <p class="bio-text">I am currently pursuing my <span class="bio-highlight">Bachelor of Computer Applications (BCA)</span> at <span class="bio-highlight">Kristu Jayanti University</span>. I have a strong interest in technology, videography, and editing.</p>
+        <p class="bio-text">I enjoy capturing moments, storytelling through visuals, and transforming raw footage into <span class="bio-highlight">meaningful cinematic content</span>.</p>
+        <p class="bio-text">My goal is to combine <span class="bio-highlight">creativity and technology</span> to build powerful digital storytelling experiences.</p>
+    </div>
+</section>
+
+
+<!-- INTERESTS -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title" style="text-align:center;">WHAT DRIVES ME</h2>
+        <div class="interest-grid">
+            <div class="interest-card">
+                <span class="interest-icon">&#127916;</span>
+                <div class="interest-name">FILMMAKING</div>
+                <div class="interest-desc">Crafting cinematic stories that captivate and inspire audiences.</div>
+            </div>
+            <div class="interest-card">
+                <span class="interest-icon">&#128187;</span>
+                <div class="interest-name">WEB DEV</div>
+                <div class="interest-desc">Building beautiful, interactive web experiences with modern tools.</div>
+            </div>
+            <div class="interest-card">
+                <span class="interest-icon">&#127912;</span>
+                <div class="interest-name">EDITING</div>
+                <div class="interest-desc">Transforming raw footage into polished, professional content.</div>
+            </div>
+            <div class="interest-card">
+                <span class="interest-icon">&#128248;</span>
+                <div class="interest-name">PHOTOGRAPHY</div>
+                <div class="interest-desc">Capturing moments and telling stories through powerful visuals.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="about-cta">
+    <p>Want to see what I can do?</p>
+    <a href="works.html">View My Works</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 Anuj DM. All Rights Reserved.</p>
+    <p class="footer-sub">Crafted with Passion & Code</p>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#9650;</button>
+<div class="toast-container"></div>
+<script src="script.js"></script>
+<script>
+    const tlItems = document.querySelectorAll('.reveal-tl');
+    const tlObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 150);
+                tlObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    tlItems.forEach(el => tlObserver.observe(el));
+</script>
+</body>
+</html>
